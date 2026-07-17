@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaik Asma Firdose | Portfolio</title>
+    
+    <!-- SVG Favicon using initials SAF -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2224%22 fill=%22%23f43f5e%22/><text y=%2262%22 x=%2250%22 font-family=%22sans-serif%22 font-size=%2238%22 font-weight=%22900%22 fill=%22%23ffffff%22 text-anchor=%22middle%22>SAF</text></svg>">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Sora (Headers) & IBM Plex Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"IBM Plex Sans"', 'sans-serif'],
+                        display: ['"Sora"', 'sans-serif'],
+                    },
+                    colors: {
+                        accent: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            900: '#881337',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .timeline-line {
+            background: linear-gradient(to bottom, #f43f5e 0%, #e11d48 50%, #881337 100%);
+        }
+        
+        .timeline-card {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .timeline-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glow-effect {
+            position: relative;
+        }
+        .glow-effect::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            box-shadow: 0 0 15px rgba(244, 63, 94, 0.15);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+        .glow-effect:hover::after {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-accent-500 selection:text-white">
+
+    <header class="fixed top-0 left-0 w-full z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-900">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-2 group">
+                <span class="w-8 h-8 rounded-lg bg-accent-500 flex items-center justify-center font-display font-bold text-white transition-transform group-hover:scale-105">SF</span>
+                <span class="font-display font-semibold tracking-tight text-lg group-hover:text-accent-400 transition-colors">Shaik Asma Firdose</span>
+            </a>
+            
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#about" class="text-slate-400 hover:text-accent-400 transition-colors">About</a>
+                <a href="#skills" class="text-slate-400 hover:text-accent-400 transition-colors">Skills</a>
+                <a href="#journey" class="text-slate-400 hover:text-accent-400 transition-colors">My Journey</a>
+                <a href="#contact" class="px-4 py-2 rounded-full bg-slate-900 border border-slate-800 hover:border-accent-500 hover:text-accent-400 transition-all">Get in Touch</a>
+            </nav>
+            
+            <button id="menu-btn" class="md:hidden p-2 text-slate-400 hover:text-white" aria-label="Toggle menu">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </header>
+
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-slate-950/95 backdrop-blur-lg hidden md:hidden flex-col justify-center items-center space-y-8 text-xl font-display">
+        <button id="close-btn" class="absolute top-5 right-5 text-slate-400 hover:text-white">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <a href="#about" class="mobile-link text-slate-300 hover:text-accent-400 transition-colors">About</a>
+        <a href="#skills" class="mobile-link text-slate-300 hover:text-accent-400 transition-colors">Skills</a>
+        <a href="#journey" class="mobile-link text-slate-300 hover:text-accent-400 transition-colors">My Journey</a>
+        <a href="#contact" class="mobile-link px-6 py-3 rounded-full bg-accent-500 text-white font-medium hover:bg-accent-600 transition-colors">Get in Touch</a>
+    </div>
+
+    <section id="about" class="relative pt-32 pb-20 md:pt-44 md:pb-32 overflow-hidden flex items-center justify-center">
+        <!-- Radial gradient background glow -->
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-accent-900/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-10 w-72 h-72 bg-blue-900/10 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-accent-500/10 border border-accent-500/20 text-accent-400 text-xs sm:text-sm mb-6 animate-pulse">
+                <span class="w-2 h-2 rounded-full bg-accent-500"></span>
+                <span>Available for Internship & Entry-Level Roles</span>
+            </div>
+            
+            <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight mb-6">
+                Hi, I'm <span class="bg-gradient-to-r from-accent-400 via-rose-500 to-amber-500 bg-clip-text text-transparent">Asma Firdose</span>
+            </h1>
+            
+            <p class="font-display text-xl sm:text-2xl md:text-3xl text-slate-300 font-semibold mb-6">
+                Aspiring Data Analyst
+            </p>
+            
+            <p class="text-base sm:text-lg md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed mb-10">
+                Seeking to leverage python, data visualization in Power BI, and statistical analysis techniques to turn complex data points into actionable visual business insights.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#journey" class="w-full sm:w-auto px-8 py-4 rounded-full bg-accent-500 hover:bg-accent-600 text-white font-medium shadow-lg shadow-accent-500/25 transition-all hover:-translate-y-0.5 flex items-center justify-center space-x-2">
+                    <span>Explore My Journey</span>
+                    <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                </a>
+                <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-full bg-slate-900 border border-slate-800 hover:border-slate-700 hover:text-white font-medium transition-all hover:-translate-y-0.5 flex items-center justify-center space-x-2">
+                    <span>Contact Me</span>
+                    <i data-lucide="mail" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-20 border-t border-slate-900 bg-slate-950/40 relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-4">Core Competencies</h2>
+                <p class="text-slate-400">A structured ecosystem of tools, algorithms, and frameworks I use to decode and present business-critical data.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Group 1: Programming & Databases -->
+                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800/80 glow-effect transition-all hover:border-accent-500/40">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-5">
+                        <i data-lucide="code-2" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold mb-4">Programming & DBs</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-xs rounded-md bg-slate-950 text-slate-300 border border-slate-800">Python</span>
+                        <span class="px-3 py-1 text-xs rounded-md bg-slate-950 text-slate-300 border border-slate-800">SQL</span>
+                        <span class="px-3 py-1 text-xs rounded-md bg-slate-950 text-slate-300 border border-slate-800">MySQL</span>
+                        <span class="px-3 py-1 text-xs rounded-md bg-slate-950 text-slate-300 border border-slate-800">Java (Basic)</span>
+                    </div>
+                </div>
+
+                <!-- Group 2: Data Analytics & Visuals -->
+                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800/80 glow-effect transition-all hover:border-accent-500/40">
+                    <div class="w-10 h-10 rounded-lg bg-accent-500/10 text-accent-400 flex items-center justify-center mb-5">
+                        <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold mb-4">Analytics & BI</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-xs rounded-md bg-slate-950 text-slate-300 border border-slate-800">Power BI</span>
+                        <span class="px-3 py-1 text-xs rounded-md bg-slate-950 text-slate-300 border border-slate-800">Tableau</span>
+                        <span class="px-3 py-1 text-xs rounded-md bg-slate-950 text-slate-300 border border-slate-800">Advanced MS Excel</span>
+                    </div>
+                </div>
+
+                <!-- Group 3: ML & AI Libraries -->
+                <div class="p-6 rounded-2xl bg-slate-900/50 border border-slate-800/80 glow-effect transition-all hover:border-accent-500/40">
+                    <div class="w-10 h-10 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center mb-5">
+                        <i data-lucide="brain-circuit" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold mb-4">Machine Learning & Libs</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-xs rounded-md bg-slate-950 text-slate-300 border border-slate-800">Pandas</span>
+                        <span class="px-3 py-1 text-xs rounded-md bg-slate-950 text-slate-300 border border-slate-800">NumPy</span>
+                        <span class="px-3 py-1 text-xs rounded-md bg-slate-950 text-slate-300 border border-slate-800">Matplotlib</span>
+                        <span class="px-3 py-1 text-xs rounded-md bg-slate-950 text-slate-300 border border-slate-800">Scikit-learn</span>
+                        <span class="px-3 py-1 text-xs rounded-md bg-slate-950 text-slate-300 border border-slate-800">Linear/Logistic Regression</span>
+                        <span class="px-3 py-1 text-xs rounded-md bg-slate-950 text-slate-300 border border-slate-800">KNN & Trees</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="journey" class="py-20 relative bg-slate-950 overflow-hidden">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#020617_1px,transparent_1px),linear-gradient(to_bottom,#020617_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-20">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-4">My Timeline & Projects</h2>
+                <p class="text-slate-400">A chronological record of my academic pursuit, analytical projects, and milestones.</p>
+            </div>
+
+            <!-- Central Timeline Container -->
+            <div class="relative pl-6 md:pl-0">
+                <!-- Timeline Vertical Line -->
+                <div class="absolute left-[13px] md:left-1/2 top-0 bottom-0 w-[2px] timeline-line transform md:-translate-x-1/2"></div>
+
+                <!-- Node 1: Present (Education) -->
+                <div class="timeline-card mb-12 relative flex flex-col md:flex-row items-start md:items-center">
+                    <div class="absolute left-[-19px] md:left-1/2 w-[12px] h-[12px] rounded-full bg-slate-950 border-4 border-accent-500 transform md:-translate-x-1/2 z-10 shadow-lg shadow-accent-500/50"></div>
+                    
+                    <div class="w-full md:w-1/2 md:pr-12 md:text-right flex flex-col items-start md:items-end order-2 md:order-1">
+                        <span class="text-xs font-bold text-accent-400 tracking-wider mb-1 uppercase">2023 - Present</span>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">B.Tech - Computer Science (Data Science)</h3>
+                        <p class="text-slate-300 text-sm md:text-base font-semibold">Geethanjali College of Engineering and Technology</p>
+                        <p class="text-slate-500 text-xs mt-1">Hyderabad, Telangana | Current CGPA: 7.5</p>
+                    </div>
+                    <div class="w-full md:w-1/2 order-1 md:order-2 md:pl-12 hidden md:block"></div>
+                </div>
+
+                <!-- Node 2: Internship (Talent Trek) -->
+                <div class="timeline-card mb-12 relative flex flex-col md:flex-row items-start md:items-center">
+                    <div class="absolute left-[-19px] md:left-1/2 w-[12px] h-[12px] rounded-full bg-slate-950 border-4 border-amber-500 transform md:-translate-x-1/2 z-10"></div>
+                    
+                    <div class="w-full md:w-1/2 order-1 md:order-1 md:pr-12 hidden md:block"></div>
+                    <div class="w-full md:w-1/2 md:pl-12 order-2 md:order-2">
+                        <span class="text-xs font-bold text-amber-500 tracking-wider mb-1 uppercase">Internship</span>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Virtual Data Analytics Intern</h3>
+                        <p class="text-slate-300 text-sm">Talent Trek (AWS Associated Program)</p>
+                        <p class="text-slate-400 text-xs mt-2 leading-relaxed">Assisted with interpreting visual insights from data models and managing structural analytical requirements in collaborative cloud environments.</p>
+                    </div>
+                </div>
+
+                <!-- Node 3: Project (Academic Performance Monitoring System) -->
+                <div class="timeline-card mb-12 relative flex flex-col md:flex-row items-start md:items-center">
+                    <div class="absolute left-[-19px] md:left-1/2 w-[12px] h-[12px] rounded-full bg-slate-950 border-4 border-accent-500 transform md:-translate-x-1/2 z-10"></div>
+                    
+                    <div class="w-full md:w-1/2 md:pr-12 md:text-right flex flex-col items-start md:items-end order-2 md:order-1">
+                        <span class="text-xs font-bold text-accent-400 tracking-wider mb-1 uppercase">Highlighted Project</span>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Academic Performance Monitoring & Alert System</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Developed an AI-based student performance monitoring system using Python, SQL, Excel, and Power BI to analyze academic progress patterns and identify students requiring support.</p>
+                        <div class="flex flex-wrap gap-1.5 justify-start md:justify-end">
+                            <span class="px-2 py-0.5 text-xs rounded bg-slate-900 border border-slate-800 text-slate-300">Python</span>
+                            <span class="px-2 py-0.5 text-xs rounded bg-slate-900 border border-slate-800 text-slate-300">SQL</span>
+                            <span class="px-2 py-0.5 text-xs rounded bg-slate-900 border border-slate-800 text-slate-300">Excel</span>
+                            <span class="px-2 py-0.5 text-xs rounded bg-slate-900 border border-slate-800 text-slate-300">Power BI</span>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 order-1 md:order-2 md:pl-12 hidden md:block"></div>
+                </div>
+
+                <!-- Node 4: Project (Sales Dashboard) -->
+                <div class="timeline-card mb-12 relative flex flex-col md:flex-row items-start md:items-center">
+                    <div class="absolute left-[-19px] md:left-1/2 w-[12px] h-[12px] rounded-full bg-slate-950 border-4 border-accent-500 transform md:-translate-x-1/2 z-10"></div>
+                    
+                    <div class="w-full md:w-1/2 order-1 md:order-1 md:pr-12 hidden md:block"></div>
+                    <div class="w-full md:w-1/2 md:pl-12 order-2 md:order-2">
+                        <span class="text-xs font-bold text-accent-400 tracking-wider mb-1 uppercase">Power BI Project</span>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Sales Data Analysis Dashboard</h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-4">Created an interactive corporate dashboard to analyze sales trends, consumer product performance, and regional dynamics.</p>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="px-2 py-0.5 text-xs rounded bg-slate-900 border border-slate-800 text-slate-300">Power BI</span>
+                            <span class="px-2 py-0.5 text-xs rounded bg-slate-900 border border-slate-800 text-slate-300">Data Visualization</span>
+                            <span class="px-2 py-0.5 text-xs rounded bg-slate-900 border border-slate-800 text-slate-300">Predictive Analytics</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Node 5: Certifications -->
+                <div class="timeline-card mb-12 relative flex flex-col md:flex-row items-start md:items-center">
+                    <div class="absolute left-[-19px] md:left-1/2 w-[12px] h-[12px] rounded-full bg-slate-950 border-4 border-blue-500 transform md:-translate-x-1/2 z-10"></div>
+                    
+                    <div class="w-full md:w-1/2 md:pr-12 md:text-right flex flex-col items-start md:items-end order-2 md:order-1">
+                        <span class="text-xs font-bold text-blue-400 tracking-wider mb-1 uppercase">Credentials</span>
+                        <h3 class="font-display text-xl font-bold text-white mb-3">Professional Certificates</h3>
+                        <ul class="space-y-2 text-sm text-slate-400">
+                            <li><strong class="text-slate-300">Red Hat</strong> - Python Programming</li>
+                            <li><strong class="text-slate-300">Cisco</strong> - Python Essentials</li>
+                            <li><strong class="text-slate-300">Oracle Certified</strong> Java Programmer</li>
+                        </ul>
+                    </div>
+                    <div class="w-full md:w-1/2 order-1 md:order-2 md:pl-12 hidden md:block"></div>
+                </div>
+
+                <!-- Node 6: Intermediate & SSC -->
+                <div class="timeline-card relative flex flex-col md:flex-row items-start md:items-center">
+                    <div class="absolute left-[-19px] md:left-1/2 w-[12px] h-[12px] rounded-full bg-slate-950 border-4 border-slate-600 transform md:-translate-x-1/2 z-10"></div>
+                    
+                    <div class="w-full md:w-1/2 order-1 md:order-1 md:pr-12 hidden md:block"></div>
+                    <div class="w-full md:w-1/2 md:pl-12 order-2 md:order-2">
+                        <span class="text-xs font-bold text-slate-500 tracking-wider mb-1 uppercase">High School</span>
+                        <h3 class="font-display text-lg font-bold text-white mb-1">Intermediate - MPC</h3>
+                        <p class="text-slate-400 text-sm">Higher Secondary Education | 92%</p>
+                        
+                        <h3 class="font-display text-lg font-bold text-white mt-4 mb-1">SSC</h3>
+                        <p class="text-slate-400 text-sm">Secondary School Education</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 border-t border-slate-900 bg-slate-950/50 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight mb-4">Let's Connect</h2>
+                <p class="text-slate-400">Interested in working together? Drop me an email or find me on LinkedIn.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+                <a href="mailto:asmask0223@gmail.com" class="flex items-center space-x-4 p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-accent-500/50 hover:bg-slate-900 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-accent-500/10 text-accent-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i data-lucide="mail" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-sm font-semibold text-slate-300">Email Me</h3>
+                        <p class="text-slate-400 text-sm">asmask0223@gmail.com</p>
+                    </div>
+                </a>
+
+                <a href="https://www.linkedin.com/in/asma-sk-771145369" target="_blank" rel="noopener noreferrer" class="flex items-center space-x-4 p-6 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-accent-500/50 hover:bg-slate-900 transition-all group">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-sm font-semibold text-slate-300">LinkedIn</h3>
+                        <p class="text-slate-400 text-sm">Connect with me</p>
+                    </div>
+                </a>
+
+                <div class="flex items-center space-x-4 p-6 rounded-2xl bg-slate-900/50 border border-slate-800 md:col-span-2">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+                        <i data-lucide="map-pin" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-sm font-semibold text-slate-300">Location</h3>
+                        <p class="text-slate-400 text-sm">Hyderabad, Telangana, India</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-8 border-t border-slate-900/60 bg-slate-950 text-center text-xs text-slate-500">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Shaik Asma Firdose. All rights reserved.</p>
+            <p>Built with Sora &amp; IBM Plex Sans</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        closeBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
+
+        // Scroll Reveal Animation (Intersection Observer)
+        const timelineCards = document.querySelectorAll('.timeline-card');
+        
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        };
+
+        const revealObserver = new IntersectionObserver(revealCallback, {
+            root: null,
+            threshold: 0.15
+        });
+
+        timelineCards.forEach(card => {
+            revealObserver.observe(card);
+        });
+    </script>
+</body>
+</html>
